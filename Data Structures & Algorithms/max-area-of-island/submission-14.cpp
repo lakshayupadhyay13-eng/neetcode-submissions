@@ -1,0 +1,65 @@
+
+
+class Solution {
+private:
+    vector<int>Parent;
+    vector<int>Size;
+
+    int maxsize;
+    void DSU(int n){
+        maxsize=0;
+        Parent.resize(n);
+        Size.resize(n);
+        for(int i=0;i<n;i++){
+            Parent[i]=i;
+            Size[i]=1;
+        }
+    }
+
+    int Find(int i){
+        while(i!=Parent[i])i=Parent[i];
+        return i;
+    }
+
+    bool Union(int u, int v){
+        int nu=Find(u);
+        int nv=Find(v);
+        if(nu==nv)return false;
+
+        if(Size[nu]>=Size[nv]){
+            Size[nu]+=Size[nv];
+            Parent[nv]=nu;
+            maxsize=max(maxsize,Size[nu]);
+        }else{
+            Size[nv]+=Size[nu];
+            Parent[nu]=nv;
+            maxsize=max(maxsize,Size[nv]);
+        }
+        return true;
+    }
+public:
+    int maxAreaOfIsland(vector<vector<int>>& grid) {
+        int ROWS=grid.size();
+        int COLS=grid[0].size();
+
+        DSU(ROWS*COLS);
+
+        vector<vector<int>>Directions={{1,0},{0,1}};
+
+        int f=0;
+        for(int i=0; i<ROWS; i++){
+            for(int j=0; j<COLS; j++){
+                if(grid[i][j]!=1)continue;
+                maxsize=max(maxsize,1);
+                for(auto d: Directions){
+                    int ni=i+d[0];
+                    int nj=j+d[1];
+
+                    if(ni>=0 && nj>=0 && ni<ROWS && nj<COLS && grid[ni][nj]==1 && Union(i*COLS+j,ni*COLS+nj)){
+                    }
+                }
+            }
+        }
+        return maxsize;
+    }
+};
